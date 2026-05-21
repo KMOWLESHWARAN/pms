@@ -5,6 +5,7 @@ import { Trash, Pencil, LayoutTemplate, CheckCircle } from 'lucide-react';
 import VariantModal from '@/components/VariantModal';
 import { createVariant, deleteVariant, updateVariant } from '../../api/variant';
 import toast from 'react-hot-toast';
+import { useSearch } from '../../context/SearchContext';
 
 function ProductList() {
     const [products, setProducts] = useState([]);
@@ -25,7 +26,7 @@ function ProductList() {
 
     const [selectedCategory, setSelectedCategory] = useState("all");
 
-    const [search, setSearch] = useState("");
+    const { searchQuery: search } = useSearch();
 
     const [currentPage, setCurrentPage] = useState(1);
     const prodcutPerPage = 3;
@@ -346,15 +347,7 @@ function ProductList() {
                     </button>
                 </div>
             </div>
-            <div>
-                <input
-                    type="text"
-                    placeholder='search products'
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className='w-full px-3 py-2'
-                />
-            </div>
+            {/* Search removed - now in global Navbar */}
             <div className='bg-gray-300 w-full py-3 px-4 my-3 rounded-sm flex gap-2'>
                 <button
                     onClick={() => setSelectedCategory("all")}
